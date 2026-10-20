@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-10-19 Mon 20:55 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The functor of points</title>
+<meta name="author" content="Jack Ceroni" />
+<meta name="description" content="Directory" />
+<meta name="generator" content="Org Mode" />
+<style>
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<style>body { line-height:22px; font-size:15px; padding-top:20px;} #postamble {padding-top:10px;margin:auto;max-width:60em;} .author {text-align:left;}</style>
+<script>window.MathJax = { loader: {load: ['[tex]/amscd']}, tex: {packages: {'[+]': ['amscd']}}};</script>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">The functor of points</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orga0bd94c">1. Introduction</a></li>
+<li><a href="#org3488dc5">2. Background: Yoneda lemma</a></li>
+<li><a href="#orgedaa0ae">3. Functor of points</a></li>
+<li><a href="#org3778b5f">4. Examples</a></li>
+</ul>
+</div>
+</div>
+<p>
+<i>Originally posted:</i> October 14th, 2026
+</p>
+
+<hr />
+
+<div id="outline-container-orga0bd94c" class="outline-2">
+<h2 id="orga0bd94c"><span class="section-number-2">1.</span> Introduction</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+The goal of this post is to give a rapid introduction to the functor of points in algebraic geometry.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org3488dc5" class="outline-2">
+<h2 id="org3488dc5"><span class="section-number-2">2.</span> Background: Yoneda lemma</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+The basis for the functor of points in the Yoneda lemma, which we will recall and prove now. I'm going to disregard all ``size concerns" related to the
+categories in question, because thinking of such things is not particularly fun (in my opinion).
+</p>
+
+<p>
+Let \(\mathsf{C}\) be a category, let \(A \in \text{Obj}(\mathsf{C})\) and denote \(h_A(-) = \text{Hom}(A, -)\), which we can think of as a functor
+\(h_A : \mathsf{C} \to \mathsf{Set}\) if we define \(h_A(f)(g) = f \circ g\). Recall that if \(f : B \to C\), then \(h_A(f)\) is a set map from \(\text{Hom}(A, B)\) to \(\text{Hom}(A, C)\).
+Thus, we are simply taking \(g \in \text{Hom}(A, B)\) as post-composing to create an element of \(\text{Hom}(A, C)\). We can also consider the assignment \(A \mapsto h_A\),
+going from \(\mathsf{C}\) to the category of functors from \(\mathsf{C}\) to \(\mathsf{Set}\). Denote this latter category \(\mathsf{Fun}(\mathsf{C}, \mathsf{Set})\).
+</p>
+
+<p>
+<b>Lemma</b> (Yoneda, basic version). If \(F \in \text{Obj}(\mathsf{Fun}(\mathsf{C}, \mathsf{Set}))\) is a functor, then for any \(A \in \text{Obj}(\mathsf{C})\), there is a bijection
+from \(\text{Hom}(h_A, F)\), the set of morphism is the functor category (i.e. natural transformations) to \(F(A)\), which is of course an object in \(\mathsf{Set}\).
+</p>
+
+<p>
+<i>Proof.</i> We will define this bijection explicitly. A natural transformation \(\eta : h_A \to F\) is described by the data of \(\eta(B) : h_A(B) = \text{Hom}(A, B) \to F(B)\)
+for \(B \in \text{Obj}(\mathsf{C})\) which are natural with respect to arrows. If \(f \in \text{Hom}(A, B)\), then \(F(f)\) goes from \(F(A)\) to \(F(B)\), and some \(a \in F(A)\) yields \(F(f)(a) \in F(B)\). This leads to a
+natural choice: we define \(\Phi_a(B)(f) = F(f)(a)\). To verify that this is a natural transformation, we require that for some \(f : B \to C\) in \(\mathsf{C}\), we have commutatitivty
+of the diagram:
+</p>
+
+\begin{equation}
+\begin{CD}
+\text{Hom}(A, B) @> \Phi_a(B) >> F(B) \\
+@V f \circ VV @V F(f) VV \\
+\text{Hom}(A, C) @> \Phi_a(C) >> F(C)
+\end{CD}
+\end{equation}
+
+<p>
+which follows from the fact that
+</p>
+
+\begin{equation}
+\Phi_a(C)(f \circ g) = F(f \circ g)(a) = F(f)(F(g)(a)) = F(f)(\Phi_a(B)(g))
+\end{equation}
+
+<p>
+On the other hand, we may also define a map in the other direction in which \(\eta : h_A \to F\) is taken to \(\eta(A)(\text{id}_A)\). Notice immediately that
+if \(b = \eta(A)(\text{id}_A)\), then
+</p>
+
+\begin{equation}
+\Phi_b(B)(f) = F(f)(b) = (F(f) \circ \eta(A))(\text{id}_A) = \eta(B)(f \circ \text{id}_A) = \eta(B)(f)
+\end{equation}
+
+<p>
+and
+</p>
+
+\begin{equation}
+\Phi_a(A)(\text{id}_A) = F(\text{id}_A)(a) = a
+\end{equation}
+
+<p>
+Thus, we have the desired bijection.
+</p>
+
+<p>
+<b>Remark.</b> There is also a contravariant version of Yoneda: if \(F\) is a contravariant functor, then we obtain \(\text{Hom}(h^A, F) \simeq F(A)\), where \(h^A(-) = \text{Hom}(-, A)\)
+is a contravariant functor defined in the obvious way. As immediate corollaries, we get
+</p>
+
+\begin{equation}
+h_B(A) = \text{Hom}(A, B) \simeq \text{Hom}(h_A, h_B) \ \ \ \ \ \text{and} \ \ \ \ \ h^B(A) = \text{Hom}(B, A) \simeq \text{Hom}(h^A, h^B)
+\end{equation}
+
+<p>
+In this particular case, one can show that the assignment defined above gives a fully faithful functor from \(\mathsf{C}\) to \(\mathsf{Fun}(\mathsf{C}, \mathsf{Set})\).
+In particular, object \(A\) is sent to \(h_A\) and arrow \(f : A \to B\) is sent to \(\Phi_f\), a natural transformation from \(h_A\) to \(h_B\) in which \(\Phi_f(C) : \text{Hom}(C, A) \to \text{Hom}(C, B)\)
+is the map where \(g : C \to A\) is taken to \(f \circ g : C \to B\). Clearly, \(f \mapsto \Phi_f\) satisfies \(\Phi_{f \circ g} = \Phi_f \circ \Phi_g\) and \(\Phi_{\text{id}} = \text{id}\). Thus,
+</p>
+
+<p>
+<b>Corollary.</b> There is a fully faithful functor \(\mathsf{C} \to \mathsf{Fun}(\mathsf{C}, \mathsf{Set})\) (we call it the Yoneda functor and denote it by \(\mathcal{Y}\)). The essential image of the Yoneda
+functor is called the collection of "representable functors on \(\mathsf{C}\)". There is a similar contravariant Yoneda functor as well.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orgedaa0ae" class="outline-2">
+<h2 id="orgedaa0ae"><span class="section-number-2">3.</span> Functor of points</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+The functor of points is nothing more than the Yoneda lemma applied to schemes. Let \(X\) be a scheme, recall that an \(R\) -point for some ring \(R\)
+is a morphism \(\text{Spec}(R) \to X\). Of course, we also can send ring morphism \(\phi : R \to S\) to \(\text{Spec}(\phi) : \text{Spec}(S) \to \text{Spec}(R)\)
+and then pre-compose to obtain an \(S\) -point of \(X\). It is clear that this defines a functor from \(\mathsf{CRing}\) to \(\mathsf{Set}\) which we call the <i>functor of
+points of \(X\)</i>. There is also the extended functor of points of \(X\), where we have arbitrary scheme \(T\) and consider a morphism \(T \to X\) and \(\phi : S \to T\)
+taking \(T \to X\) to \(S \to T \to X\) via pre-composition. This is exactly the contravariant functor \(h^X : \mathsf{Sch} \to \mathsf{Set}\) defined above, so Yoneda's lemma
+tells us immediately that we have a natural bijection
+</p>
+
+\begin{equation}
+\text{Hom}(h^X, h^Y) \simeq \text{Hom}(Y, X)
+\end{equation}
+
+<p>
+Let \(X : \mathsf{CRing} \to \mathsf{Set}\) denote the functor of points of \(X\). As it turns out, we also have natural bijections \(\text{Hom}(X(-), Y(-)) \simeq \text{Hom}(X, Y)\).
+Via the fully faithful contravariant \(\text{Spec}\) functor from \(\mathsf{CRing} \to \mathsf{AffSch}\), this reduces to showing that any natural transformation between \(h^X\) and
+\(h^Y\), both functors \(\mathsf{Sch} \to \mathsf{Set}\), is uniquely determined by the full subcategory \(\mathsf{AffSch}\). To this end, given a scheme \(T\), let \(T_i\)
+form an affine cover, we have inclusions \(T_i \to T\).
+</p>
+
+<p>
+Suppose we are provided the data of arrows \(\eta(B) : \text{Hom}(B, X) \to \text{Hom}(B, Y)\), such that we have
+naturality in \(B\) (any scheme). Given some \(f : T \to X\), we can restrict to affines \(f_i = f|_{T_i}\) and note that we obtain a collection \(\eta(T_i)(f_i)\) of morphisms \(T_i \to Y\). We additionally
+may cover each intersection \(T_i \cap T_j\) in affines, \(T_{ij1}, \dots, T_{ij k_{ij}}\), and note that further restriction also yields \(\eta(T_{ijk})(f_{ijk})\)
+from restricting \(f_i\) and \(f_j\). By naturality, restricting \(g_i = \eta(T_i)(f_i)\) to \(T_{ijk}\) is the same as \(\eta(T_{ijk})(f_{ijk})\), same for \(g_j = \eta(T_j)(f_j)\). Thus,
+\(g_i\) and \(g_j\) agree on an open cover of \(T_i \cap T_j\), so the collection of \(\eta(T_i)(f_i)\) must glue to define a morphism \(g : T \to Y\). Obviously, restricting to \(T_i\) gives
+</p>
+
+\begin{equation}
+g|_{T_i} = f_i = \eta(T_i)(f_i) = \eta(T)(f)|_{T_i}
+\end{equation}
+
+<p>
+for all \(i\), which implies that \(g = \eta(T)(f)\). Thus, we have shown that \(\eta(T)(f)\) is determined entirely by the data of \(\eta(T_i)(f_i)\), where each \(f : T_i \to X\) is affine in the domain (as \(g\) is glued out of
+these subcomponents mapped under \(\eta(T_i)\)). Thus, we have injectivity of the map taking a natural transformation of the extended functor of points to the functor of points: if two natural
+transformations agree on affines, then the above argument shows that they will give the same value for all schemes.
+</p>
+
+<p>
+On the other hand, if we are given a natural transformation \(\eta\) of functors of points. If \(T\) is a scheme, suppose we have two affine covers \(T_i\) and \(T'_i\). We can take a common
+affine refinement \(S_j\), which allows us to prove that the morphism obtained from gluing all of the \(\eta(T_i)(f|_{T_i})\) and all of the \(\eta(T'_i)(f|_{T'_i})\) is the same, where
+\(f : T \to X\) is some morphism of schemes.
+</p>
+
+<p>
+To see that this construction is natural, let \(h : T \to S\) be a morphism of schemes, cover \(S\) in affines \(S_i\) and cover \(h^{-1}(S_i)\) is affines \(T_{ij}\) for each \(i\). By naturality,
+we have the following diagram:
+</p>
+
+\begin{equation}
+\begin{CD}
+\text{Hom}(S_i, X) @> \eta(S_i) >> \text{Hom}(S_i, Y) \\
+@V \circ h|_{T_{ij}} VV @V \circ h|_{T_{ij}} VV \\
+\text{Hom}(T_{ij}, X) @> \eta(T_{ij}) >> \text{Hom}(T_{ij}, Y)
+\end{CD}
+\end{equation}
+
+<p>
+If we let \(f_{i} : S_i \to X\) be the restrictions of \(f\), notice that we will have
+</p>
+
+\begin{equation}
+\eta(T)(f \circ h)|_{T_{ij}} = \eta(T_{ij})(f_i \circ h_{ij}) = \eta(S_i)(f_i) \circ h_{ij} = (\eta(S)(f) \circ h)|_{T_{ij}}
+\end{equation}
+
+<p>
+Hence we have \(\eta(T)(f \circ h) = \eta(S)(f) \circ h\). This completes the proof.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org3778b5f" class="outline-2">
+<h2 id="org3778b5f"><span class="section-number-2">4.</span> Examples</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Here is a basic example: letting \(X = \mathbb{A}_{\mathbb{Z}}^n\) and \(Y = \mathbb{A}_{\mathbb{Z}}^m\), recall that a map \(\text{Spec}(R) \to \mathbb{A}_{\mathbb{Z}}^n = \text{Spec}(\mathbb{Z}[x_1, \dots, x_n])\)
+is the same as a ring map \(\mathbb{Z}[x_1, \dots, x_n] \to R\), which is the same as a point in \(R^n\). Therefore, a natural transformation \(X(-) \to Y(-)\) is the data of <i>set</i> morphisms \(R^n \to R^m\) such that
+we have
+</p>
+
+\begin{equation}
+\begin{CD}
+X(R) @>>> Y(R) \\
+@V X(\phi)VV @V Y(\phi)VV \\
+X(S) @>>> Y(S)
+\end{CD}
+\end{equation}
+
+<p>
+for ring morphism \(\phi : R \to S\). Notice that \(\mathbb{A}_{\mathbb{Z}}^n(\phi)\) takes \(\text{Spec}(R) \to \mathbb{A}_{\mathbb{Z}}^n(\phi)\) to \(\text{Spec}(S) \to \mathbb{A}_{\mathbb{Z}}^n(\phi)\) via
+pre-composition with \(\text{Spec}(\phi)\), which under the identification of \(R\) -points with \(R^n\), is the same as post-composition with \(\phi \times \cdots \times \phi : R^n \to S^n\).
+Suppose we set our morphism \(R^n \to R^m\) as \((r_1, \dots, r_n) \mapsto (f_1(r_1, \dots, r_n), \dots, f_m(r_1, \dots, r_n))\), where each \(f_j \in R[x_1, \dots, x_n]\) is a polynomial in \(n\) variables.
+Clearly, these morphisms are natural with respect to any ring morphism, hence defines a natural transformation. To see what the corresponding morphism of schemes \(f : \mathbb{A}^n_{\mathbb{Z}} \to \mathbb{A}^m_{\mathbb{Z}}\)
+ends up being, notice that we are simply supposed to apply our natural transformation to the identity morphism \(\mathbb{A}_{\mathbb{Z}}^n \to \mathbb{A}_{\mathbb{Z}}^n\), which
+gives rise to a \(\mathbb{A}_{\mathbb{Z}}^n \to \mathbb{A}_{\mathbb{Z}}^m\). In this context, this will be the morphism of spectra yielded when we pullback the identity \(\mathbb{Z}[x_1, \dots, x_n] \to \mathbb{Z}[x_1, \dots, x_n]\)
+by the map \(\mathbb{Z}[y_1, \dots, y_m] \to \mathbb{Z}[x_1, \dots, x_n]\) where \(y_j \mapsto f_j\).
+</p>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Jack Ceroni</p>
+<p class="date">Created: 2026-10-19 Mon 20:55</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
